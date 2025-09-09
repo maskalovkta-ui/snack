@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>School Snack Shop</title>
+  <style>
+    /* Your CSS styling remains the same */
+  </style>
+</head>
+<body>
+
+  <h1>School Snack Shop</h1>
+
+  <!-- The form: action points to your Formspree URL -->
+  <form id="orderForm" action="https://formspree.io/f/xandvypv" method="POST">
+    <h2>Available Items</h2>
+
+    <!-- Hidden input to send total price to Formspree -->
+    <input type="hidden" name="totalPrice" id="totalPriceInput" value="0" />
+
+    <div class="products">
+      <!-- Each product with image, label, and number input -->
+      <div class="product">
+        <img src="https://www.amiracs.com/wp-content/uploads/bulk6/8681259500255.jpg" alt="Spearmint Gum" />
+        <label>
+          Spearmint Gum - 16 TL
+          <input type="number" name="Spearmint" min="0" value="0" data-price="16" class="item" />
+        </label>
+      </div>
+
+      <div class="product">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVOSGbnq1xdoTxDWV1RTEbWXJrAsr7rgvSQQ&s" alt="Peppermint Gum" />
+        <label>
+          Peppermint Gum - 16 TL
+          <input type="number" name="Peppermint" min="0" value="0" data-price="16" class="item" />
+        </label>
+      </div>
+
+      <div class="product">
+        <img src="https://turkishplaza.com/cdn/shop/products/torku-no-1-cikolatali-gofret-35-gr-76623f-1650x1650.jpg?v=1592919750" alt="Gofret" />
+        <label>
+          Gofret - 13 TL
+          <input type="number" name="Gofret" min="0" value="0" data-price="13" class="item" />
+        </label>
+      </div>
+
+      <div class="product">
+        <img src="http://creativesweets.co.za/wp-content/uploads/2018/03/BebetoSourSticksStrawberry.jpg" alt="Bebeto Sour Sticks" />
+        <label>
+          Bebeto Sour Sticks - 15 TL
+          <input type="number" name="BebetoSourSticks" min="0" value="0" data-price="15" class="item" />
+        </label>
+      </div>
+    </div>
+
+    <label>
+      Your Name:
+      <input type="text" name="customerName" id="customerName" required />
+    </label>
+
+    <label>
+      Your Class:
+      <input type="text" name="customerClass" id="customerClass" required />
+    </label>
+
+    <div class="total">Total Price: <span id="totalPrice">0</span> TL</div>
+
+    <button type="submit">Place Order</button>
+  </form>
+
+  <div class="order-summary" id="orderSummary"></div>
+
+  <script>
+    const items = document.querySelectorAll(".item");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const totalPriceInput = document.getElementById("totalPriceInput");
+    const orderForm = document.getElementById("orderForm");
+    const orderSummary = document.getElementById("orderSummary");
+
+    function calculateTotal() {
+      let total = 0;
+      items.forEach(item => {
+        const price = parseFloat(item.dataset.price);
+        const quantity = parseInt(item.value) || 0;
+        total += price * quantity;
+      });
+      totalPriceEl.textContent = total.toFixed(2);
+      totalPriceInput.value = total.toFixed(2); // Update hidden input for form submission
+    }
+
+    // Calculate total on page load and whenever inputs change
+    calculateTotal();
+    items.forEach(item => item.addEventListener("input", calculateTotal));
+
+    orderForm.addEventListener("submit", function(e) {
+      // Optional: show order summary on the page before submission
+      // You can remove this block if you only want to send data via Formspree
+
+      const name = document.getElementById("customerName").value.trim();
+      const className = document.getElementById("customerClass").value.trim();
+
+      if (!name || !className) {
+        alert("Please enter your name and class.");
+        e.preventDefault();
+        return;
+      }
+
+      let hasOrdered = false;
+      items.forEach(item => {
+        if ((parseInt(item.value) || 0) > 0) {
+          hasOrdered = true;
+        }
+      });
+
+      if (!hasOrdered) {
+        alert("Please select at least one item to order.");
+        e.preventDefault();
+        return;
+      }
+
+      // Allow form submission to proceed and send data to Formspree
+    });
+  </script>
+
+</body>
+</html>
